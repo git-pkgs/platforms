@@ -107,7 +107,8 @@ func compose(idx *indices, eco Ecosystem, p Platform) (string, error) {
 	case Swift:
 		return composeTriple(arch, osName, p, identityABI), nil
 	case Kotlin:
-		return osName + arch, nil
+		// Data stores Kotlin OS names capitalized; the parser requires lowercase.
+		return strings.ToLower(osName) + arch, nil
 	case Maven:
 		return osName + "-" + arch, nil
 	}
