@@ -93,6 +93,8 @@ func TestNormalize(t *testing.T) {
 		{Python, "linux_x86_64", "manylinux_2_17_x86_64"},
 		// Go identity
 		{Go, "linux/amd64", "linux/amd64"},
+		// Kotlin composed form must stay camelCase to re-parse
+		{Kotlin, "linuxArm32", "linuxArm32"},
 	}
 
 	for _, tt := range tests {
