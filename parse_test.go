@@ -28,6 +28,8 @@ func TestParse(t *testing.T) {
 		{Rust, "aarch64-apple-darwin", Platform{Arch: "aarch64", OS: "darwin", Vendor: "apple"}},
 		{RubyGems, "arm64-darwin", Platform{Arch: "aarch64", OS: "darwin", Vendor: "apple"}},
 		{Python, "macosx_11_0_arm64", Platform{Arch: "aarch64", OS: "darwin", Vendor: "apple", OSVersion: "11.0"}},
+		// Not pre-computed: exercises the decompose path.
+		{Python, "macosx_13_5_arm64", Platform{Arch: "aarch64", OS: "darwin", Vendor: "apple", OSVersion: "13.5"}},
 		{LLVM, "aarch64-apple-darwin", Platform{Arch: "aarch64", OS: "darwin", Vendor: "apple"}},
 
 		// Blog post comparison table: 64-bit x86 Windows
