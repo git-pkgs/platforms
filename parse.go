@@ -188,6 +188,10 @@ func decomposePython(idx *indices, s string) (Platform, bool) {
 
 	if m := reMacOSX.FindStringSubmatch(s); m != nil {
 		arch := resolveArch(idx, Python, m[3])
+		if arch == "" && strings.EqualFold(m[3], "arm64") {
+			// Wheel tags spell Apple silicon "arm64"; the alias table uses "aarch64".
+			arch = resolveArch(idx, Python, "aarch64")
+		}
 		if arch == "" {
 			return Platform{}, false
 		}
