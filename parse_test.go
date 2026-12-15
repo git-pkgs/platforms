@@ -52,8 +52,10 @@ func TestParse(t *testing.T) {
 
 		// Musl Linux
 		{Rust, "x86_64-unknown-linux-musl", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "musl"}},
+		{Rust, "loongarch64-unknown-linux-gnu", Platform{Arch: "loong64", OS: "linux", Vendor: "unknown", ABI: "gnu"}},
 		{RubyGems, "x86_64-linux-musl", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "musl"}},
 		{Python, "musllinux_1_1_x86_64", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "musl", LibCVersion: "1.1"}},
+		{Python, "musllinux_1_2_aarch64", Platform{Arch: "aarch64", OS: "linux", ABI: "musl", LibCVersion: "1.2"}},
 
 		// Python aliases (hit pre-computed gnu entry)
 		{Python, "linux_x86_64", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "gnu"}},
