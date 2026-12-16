@@ -54,6 +54,7 @@ func TestParse(t *testing.T) {
 		{Rust, "x86_64-unknown-linux-musl", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "musl"}},
 		{RubyGems, "x86_64-linux-musl", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "musl"}},
 		{Python, "musllinux_1_1_x86_64", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "musl", LibCVersion: "1.1"}},
+		{Python, "musllinux_1_2_aarch64", Platform{Arch: "aarch64", OS: "linux", ABI: "musl", LibCVersion: "1.2"}},
 
 		// Python aliases (hit pre-computed gnu entry)
 		{Python, "linux_x86_64", Platform{Arch: "x86_64", OS: "linux", Vendor: "unknown", ABI: "gnu"}},
@@ -79,6 +80,9 @@ func TestParse(t *testing.T) {
 		// Decomposition fallback for Go (no pre-computed entry)
 		{Go, "linux/mips64le", Platform{Arch: "mips64le", OS: "linux"}},
 		{Go, "plan9/amd64", Platform{Arch: "x86_64", OS: "plan9"}},
+
+		// Decomposition fallback for Rust
+		{Rust, "loongarch64-unknown-linux-gnu", Platform{Arch: "loong64", OS: "linux", Vendor: "unknown", ABI: "gnu"}},
 
 		// RubyGems mingw32 -> mingw ABI entry
 		{RubyGems, "x64-mingw32", Platform{Arch: "x86_64", OS: "windows", Vendor: "pc", ABI: "mingw"}},

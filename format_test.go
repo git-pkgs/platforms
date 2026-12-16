@@ -57,6 +57,7 @@ func TestFormat(t *testing.T) {
 		// Compose fallback for unlisted platforms
 		{Go, Platform{Arch: "mips64le", OS: "linux"}, "linux/mips64le"},
 		{Rust, Platform{Arch: "s390x", OS: "linux", Vendor: "unknown", ABI: "gnu"}, "s390x-unknown-linux-gnu"},
+		{Rust, Platform{Arch: "loong64", OS: "linux", ABI: "gnu"}, "loongarch64-unknown-linux-gnu"},
 
 		// NuGet
 		{NuGet, Platform{Arch: "x86_64", OS: "linux"}, "linux-x64"},
